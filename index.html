@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>משפטים מהלב ❤️ – משחק זוגי חינמי</title>
+  <meta name="description" content="משפטים מהלב: משחק זוגי חינמי קצר שמחבר לבבות.">
+  <meta name="theme-color" content="#ff6b6b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ff9a9e; --bg2:#fad0c4; --acc:#ff6b6b; --acc2:#ff8e53;
+      --text:#2b2b2b; --muted:#6a6a6a; --card:#fff; --ok:#2e7d32; --err:#c62828;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Rubik',sans-serif;
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--acc) 100%);
+      padding:24px;
+    }
+    .wrap{width:100%; max-width:600px}
+    .card{background:var(--card); border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,.12); padding:28px; text-align:center}
+    h1{
+      font-size:clamp(28px,4vw,40px); line-height:1.2; font-weight:800; margin-bottom:6px;
+      background:linear-gradient(45deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .tagline{font-weight:600; color:#444; margin-bottom:18px}
+    form .field{margin:14px 0; text-align:right}
+    label{display:block; font-weight:600; margin-bottom:6px; color:var(--text)}
+    input[type="text"],input[type="email"]{
+      width:100%; padding:12px 14px; border-radius:12px; border:1.6px solid #eee; outline:none; font-size:16px; background:#fff;
+      transition:.2s border,.2s box-shadow;
+    }
+    input:focus{border-color:var(--acc); box-shadow:0 0 0 4px rgba(255,107,107,.15)}
+    .consent{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--muted); line-height:1.45; margin-top:6px}
+    .consent input{margin-top:2px; transform:scale(1.1)}
+    .error{color:var(--err); font-size:13px; margin-top:6px; display:none}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      background:linear-gradient(45deg,var(--acc),var(--acc2)); color:#fff; border:none;
+      padding:14px 22px; border-radius:999px; font-weight:800; font-size:16px; cursor:pointer;
+      box-shadow:0 12px 30px rgba(255,107,107,.35); transition:transform .15s ease, box-shadow .2s ease; width:100%; margin-top:10px;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 16px 36px rgba(255,107,107,.45)}
+    .tiny{font-size:12px; color:#888; margin-top:10px}
+    .success{display:none; text-align:center}
+    .success .big{font-size:26px; margin-bottom:8px}
+    .success p{color:#333; margin:8px 0 14px}
+    .go{background:linear-gradient(45deg,#2e7d32,#43a047); width:auto; padding:12px 18px}
+    /* iframe חבוי לשליחה ל"שלח מסר" */
+    #sendmsg_iframe{display:none; width:0; height:0; border:0}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+    <h1>משפטים מהלב ❤️</h1>
+<div class="tagline">משחק קצר שמחבר לבבות</div>
+<p style="margin:12px 0 20px; color:#555; font-size:16px; line-height:1.6">
+  רגע קטן של קסם זוגי ✨  
+  במשחק הזה תגלו איך משפטים פשוטים יכולים להפוך לרגעים אינטימיים –  
+  אתם רק משלימים את המשפטים שמופיעים על המסך, והלבבות כבר מתחברים מעצמם ❤️
+</p>
+
+      <!-- טופס הרשמה הראשי שלך -->
+<form id="leadForm" novalidate>
+  <div class="field">
+    <label for="name">שם מלא</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+    <div class="error" id="nameErr">שכחת למלא שם 🙂</div>
+  </div>
+
+  <div class="field">
+    <label for="email">אימייל</label>
+    <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+    <div class="error" id="emailErr">האימייל לא תקין 🤔</div>
+  </div>
+
+  <div class="field">
+    <label class="consent">
+      <input id="consent" name="consent" type="checkbox" required>
+      <span>אני מאשר/ת קבלת תוכן ועדכונים מרותם עדיני (אפשר להסיר בכל רגע).</span>
+    </label>
+    <div class="error" id="consentErr">צריך לאשר כדי לקבל את המשחק ✔️</div>
+  </div>
+
+  <button class="btn" id="submitBtn" type="submit">אני רוצה לקבל את המשחק</button>
+  <div class="tiny">בלחיצה את/ה מאשר/ת את תנאי השימוש והפרטיות.</div>
+</form>
+
+
+      <!-- הודעת הצלחה -->
+      <div class="success" id="successBox" aria-live="polite">
+        <div class="big">🎉 יש! ההרשמה נקלטה</div>
+        <p>לינק למשחק נשלח אליך למייל (במידה ואינך רואה את המייל תבדוק בתיקיית הספאם)</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- גשר לשליחה ל"שלח מסר": טופס חבוי + iframe -->
+  <iframe id="sendmsg_iframe" name="sendmsg_iframe"></iframe>
+  <form id="sendmsgForm" action="https://panel.sendmsg.co.il/AddUserFromSite.aspx" method="post" target="sendmsg_iframe" style="display:none">
+    <input type="email" name="eMail" id="sendmsg_email">
+    <input type="text"  name="1"    id="sendmsg_name">
+    <input type="hidden" name="form" value="341697__20c93d90-792f-4530-b92f-277c14e1fedb">
+  </form>
+
+  <script>
+    const GAME_URL   = 'https://your-game-url';
+    const form       = document.getElementById('leadForm');
+    const successBox = document.getElementById('successBox');
+
+
+    const nameEl    = document.getElementById('name');
+    const emailEl   = document.getElementById('email');
+    const consentEl = document.getElementById('consent');
+    const nameErr   = document.getElementById('nameErr');
+    const emailErr  = document.getElementById('emailErr');
+    const consentErr= document.getElementById('consentErr');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // --- שלח מסר (טופס חבוי) ---
+    const sendForm  = document.getElementById('sendmsgForm');
+    const sendEmail = document.getElementById('sendmsg_email');
+    const sendName  = document.getElementById('sendmsg_name');
+    const sendIframe= document.getElementById('sendmsg_iframe');
+
+    // אימייל תקין (תיקון הסלאשים)
+    function isValidEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+    function showErr(el){ el.style.display='block'; }
+    function hideErr(el){ el.style.display='none'; }
+
+    function validate(){
+      let ok = true;
+      if(!nameEl.value.trim()){ showErr(nameErr); ok=false; } else hideErr(nameErr);
+      const mail = emailEl.value.trim();
+      if(!isValidEmail(mail)){ showErr(emailErr); ok=false; } else hideErr(emailErr);
+      if(!consentEl.checked){ showErr(consentErr); ok=false; } else hideErr(consentErr);
+      return ok;
+    }
+
+    // כדי לא להגיב לטעינת about:blank של ה-iframe
+    let submittedToSendmsg = false;
+    sendIframe.addEventListener('load', () => {
+      if(!submittedToSendmsg) return; // מתעלמים מטעינה ראשונית
+      // בשלב זה הבקשה נשלחה לשרת של שלח מסר
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submittedToSendmsg = false; // reset
+    });
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!validate()) return;
+
+      const name  = nameEl.value.trim();
+      const email = emailEl.value.trim();
+
+      try{
+        submitBtn.disabled = true;
+
+        // שמירה מקומית (נוח למשתמש/ת)
+        localStorage.setItem('lead_name', name);
+        localStorage.setItem('lead_email', email);
+
+        // מילוי ושליחת הטופס של "שלח מסר"
+        sendName.value  = name;
+        sendEmail.value = email;
+        submittedToSendmsg = true;
+        sendForm.submit();
+
+        // אם מסיבה כלשהי ה-iframe לא חוזר, נציג הצלחה אחרי 1.5 שניות (אופציונלי):
+        setTimeout(()=>{
+          if(submittedToSendmsg){
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+            submitBtn.disabled = false;
+            submittedToSendmsg = false;
+          }
+        }, 1500);
+
+      }catch(err){
+        submitBtn.disabled = false;
+        alert('משהו השתבש. נסי שוב 🙏');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const n = localStorage.getItem('lead_name')||'';
+      const m = localStorage.getItem('lead_email')||'';
+      if(n) nameEl.value=n;
+      if(m) emailEl.value=m;
+    });
+  </script>
+</body>
+</html>
